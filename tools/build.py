@@ -1,4 +1,4 @@
-"""Builds the Noor Al-Quran website (static, Arabic) into public/.
+"""Builds the Noor Al-Quran website (static, Arabic) into docs/ (GitHub Pages serves docs/).
 
     python -X utf8 tools/build.py
 
@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'public'
+OUT = ROOT / 'docs'
 APP = Path(r'C:\Users\PC\Documents\GitHub\IdealIntelligenceMobileApps\apps\nabdquran')
 DB = APP / 'tool' / 'kg' / 'build' / 'noor_kg.sqlite'
 PAGES_JSON = APP / 'assets' / 'quran' / 'quran_pages.json'
@@ -26,7 +26,7 @@ ICON = APP / 'assets' / 'images' / 'app_icon.png'
 sys.path.insert(0, str(APP / 'tool' / 'kg'))
 from kgtext import fold  # noqa: E402  the app's own folding, so the web search matches the app
 
-BASE = os.environ.get('NOOR_BASE', 'https://noor-quran.vercel.app/')
+BASE = os.environ.get('NOOR_BASE', 'https://nalhamzy.github.io/noor-quran/')
 GSC_TAG = os.environ.get('NOOR_GSC', '')
 PLAY = 'https://play.google.com/store/apps/details?id=com.idealai.nabdquran&referrer=utm_source%3Dnoor-web%26utm_medium%3Dweb%26utm_campaign%3D'
 APPLE = 'https://apps.apple.com/app/id6797600362'
@@ -951,8 +951,9 @@ def build():
     surl = build_search(site)
     kurls = build_khatma(site)
     home = build_home(site, len(index) + len(COLLECTIONS), len(site.word_slug))
-    (OUT / '404.html').write_text((OUT / 'index.html').read_text(encoding='utf-8').replace(
+    (OUT / '404.html').write_text((OUT / 'index.html').read_text(encoding='utf-8').replace('<head>', f'<head><base href="{BASE}">', 1).replace(
         '<section class="hero">', '<section class="hero"><p class="note">لم نجد هذه الصفحة. ابحث عمّا تريد أو ابدأ من هنا.</p>', 1), encoding='utf-8')
+    (OUT / '.nojekyll').write_text('')
     urls = [home, gurl, surl, hub, aurl] + kurls + curls + turls + qurls + wurls + [BASE + 'privacy.html', BASE + 'support.html']
     sm = OUT / 'sitemap.xml'
     sm.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

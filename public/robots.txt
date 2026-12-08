@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://noor-quran.vercel.app/sitemap.xml
