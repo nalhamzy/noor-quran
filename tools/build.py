@@ -27,7 +27,7 @@ sys.path.insert(0, str(APP / 'tool' / 'kg'))
 from kgtext import fold  # noqa: E402  the app's own folding, so the web search matches the app
 
 BASE = os.environ.get('NOOR_BASE', 'https://nalhamzy.github.io/noor-quran/')
-GSC_TAG = os.environ.get('NOOR_GSC', '')
+GSC_TAG = os.environ.get('NOOR_GSC', 'Y-gsYqESch3gqy-c6D6JP-3armjiHIMPgX2_01axOE8')  # Search Console ownership tag; keep it
 PLAY = 'https://play.google.com/store/apps/details?id=com.idealai.nabdquran&referrer=utm_source%3Dnoor-web%26utm_medium%3Dweb%26utm_campaign%3D'
 APPLE = 'https://apps.apple.com/app/id6797600362'
 E = html.escape
