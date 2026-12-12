@@ -27,6 +27,8 @@ sys.path.insert(0, str(APP / 'tool' / 'kg'))
 from kgtext import fold  # noqa: E402  the app's own folding, so the web search matches the app
 
 BASE = os.environ.get('NOOR_BASE', 'https://nalhamzy.github.io/noor-quran/')
+GA_SNIPPET = Path(r'C:\Users\PC\Documents\GitHub\IdealIntelligenceMobileApps\ops\growth\web-analytics\ga-snippet.html')
+GA_TAG = GA_SNIPPET.read_text(encoding='utf-8').replace('\r\n', '\n').rstrip('\n')  # Google Analytics, once per page, right after the charset
 GSC_TAG = os.environ.get('NOOR_GSC', 'Y-gsYqESch3gqy-c6D6JP-3armjiHIMPgX2_01axOE8')  # Search Console ownership tag; keep it
 PLAY = 'https://play.google.com/store/apps/details?id=com.idealai.nabdquran&referrer=utm_source%3Dnoor-web%26utm_medium%3Dweb%26utm_campaign%3D'
 APPLE = 'https://apps.apple.com/app/id6797600362'
@@ -132,6 +134,7 @@ def page(path, title, desc, body, campaign, ld=None, extra_head='', extra_foot='
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{GA_TAG}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">{gsc}
@@ -156,7 +159,7 @@ def page(path, title, desc, body, campaign, ld=None, extra_head='', extra_foot='
 </main>
 <footer><div>
 <p><b>المصادر.</b> نص القرآن الكريم برواية حفص بالرسم العثماني كما في التطبيق (Quran.com). التفسير الميسر (مجمع الملك فهد) والمختصر في التفسير (مركز تفسير) عن <a href="https://quranenc.com/">QuranEnc.com</a> دون تعديل. تفسير ابن كثير وتفسير الجلالين نصوص تراثية في الملك العام. الأحاديث من صحيحي البخاري ومسلم كما هي، وأرقامها توافق <a href="https://sunnah.com/">sunnah.com</a>. كلمات القرآن من <a href="http://corpus.quran.com">Quranic Arabic Corpus</a> على نص <a href="http://tanzil.info">Tanzil</a>، وبيانات الأجزاء من Tanzil.net.</p>
-<p>ربط النصوص بالموضوعات تم بمساعدة الحاسوب ثم روجع، وهو للقراءة والتدبر وليس فتوى. لا إعلانات ولا تسجيل ولا ملفات تتبّع.</p>
+<p>ربط النصوص بالموضوعات تم بمساعدة الحاسوب ثم روجع، وهو للقراءة والتدبر وليس فتوى. لا إعلانات ولا تسجيل. نعدّ الزيارات بأداة Google Analytics (التفاصيل في صفحة الخصوصية).</p>
 <p><a href="{depth}privacy.html">الخصوصية</a> · <a href="{depth}support.html">الدعم</a> · <a href="{depth}ayat-quraniya/">آيات قرآنية</a> · © 2026 Ideal AI</p>
 </div></footer>
 <script src="{depth}assets/site.js" defer></script>{extra_foot}
