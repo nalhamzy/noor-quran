@@ -114,6 +114,26 @@ def n_places(n):
 
 # ---------------------------------------------------------------- page shell
 
+def store_click(store, placement):
+    """GA event on a store tap (APP_BANNER_RULES.md); the link still opens the store if GA is blocked."""
+    return f'''onclick="window.gtag&amp;&amp;gtag('event','store_click',{{store:'{store}',placement:'{placement}'}})"'''
+
+
+def app_bar(depth):
+    """The slim app bar at the very top of every page, right after <body> (owner, 2026-12-13).
+    Both stores are live (checked 2026-12-13: App Store id6797600362 and Play com.idealai.nabdquran answer 200)."""
+    return (f'<aside class="appbar" aria-label="تطبيق نور القرآن"><img src="{depth}assets/noor-icon.png" alt="" width="24" height="24">'
+            f'<span>حمّل التطبيق مجاناً</span><span class="appbar-st">'
+            f'<a href="{E(PLAY + "top-bar")}" {store_click("android", "top_bar")}>Google Play</a>'
+            f'<a href="{APPLE}" {store_click("ios", "top_bar")}>App Store</a></span></aside>')
+
+
+def hero_cta():
+    """On the home page the app is the first call to action in the hero."""
+    return (f'<p class="row hero-app"><a class="btn" href="{E(PLAY + "home-hero")}" {store_click("android", "home_hero")}>حمّل نور القرآن من Google Play</a>'
+            f'<a class="btn ghost" href="{APPLE}" {store_click("ios", "home_hero")}>App Store</a></p>')
+
+
 def app_card(campaign, depth):
     return f'''<aside class="app" aria-label="تطبيق نور القرآن">
 <img src="{depth}assets/noor-icon.png" alt="" width="56" height="56" loading="lazy">
@@ -149,6 +169,7 @@ def page(path, title, desc, body, campaign, ld=None, extra_head='', extra_foot='
 {extra_head}{ldj}
 </head>
 <body data-root="{depth}">
+{app_bar(depth)}
 <header class="top"><div class="bar">
 <a class="brand" href="{depth}"><img src="{depth}assets/noor-icon.png" alt="" width="30" height="30">نور القرآن</a>
 <form class="hsearch noprint" action="{depth}search/" method="get" role="search"><input type="search" name="q" placeholder="ابحث في القرآن والسنة" aria-label="بحث"></form>
@@ -910,6 +931,7 @@ def build_home(site, n_topics, n_words):
     body = f'''<section class="hero">
 <h1>نور القرآن<span>القرآن الكريم والسنة الصحيحة، مترابطة</span></h1>
 <p class="lead">ابحث في القرآن الكريم وتفسيره والأحاديث الصحيحة بالكلمة أو الموضوع، وتنقّل بين الآية وتفسيرها وموضوعاتها والآيات المرتبطة بها والأحاديث التي ذكرتها.</p>
+{hero_cta()}
 <form class="bigsearch" action="search/" method="get" role="search"><input type="search" name="q" placeholder="ابحث: الصبر، الرزق، البقرة 255، «إن مع العسر يسرا»" aria-label="ابحث في القرآن والسنة"></form>
 <ul class="stats"><li><b>6236</b>آية</li><li><b>4</b>تفاسير</li><li><b>{n_h:,}</b>حديثًا صحيحًا</li><li><b>{n_topics}</b>موضوعًا</li><li><b>{n_words:,}</b>كلمة</li></ul>
 </section>
@@ -977,6 +999,7 @@ def check(urls, kb):
             continue
         t = (OUT / u[len(BASE):] / 'index.html').read_text(encoding='utf-8')
         assert t.count('<h1>') == 1 and 'utm_campaign' in t, u
+        assert t.count('class="appbar"') == 1 and 'utm_campaign%3Dtop-bar' in t, u  # the app bar, once per page
         for m in re.finditer(r'<(?:p|span) class="q(?: big)?">(.*?)</(?:p|span)>', t, re.S):
             assert html.unescape(m.group(1)) in vt, u; shown += 1
         for m in re.finditer(r'<p class="h">(.*?)</p>', t, re.S):

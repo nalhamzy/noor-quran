@@ -26,6 +26,12 @@ img{max-width:100%}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{color:rgba(255,255,255,.86);padding:4px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
 .top nav a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
+.appbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;padding:6px 12px;background:var(--gold-soft);color:var(--ink);font-size:14px;line-height:1.5;border-bottom:1px solid var(--line)}
+.appbar img{border-radius:6px;flex:none}
+.appbar-st{display:flex;gap:6px}
+.appbar-st a{background:var(--green);color:var(--paper);border-radius:999px;padding:2px 12px;font-weight:600;white-space:nowrap}
+.appbar-st a:hover{text-decoration:none;filter:brightness(1.08)}
+.hero-app{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 main{max-width:860px;margin:auto;padding:18px 16px 40px}main.wide{max-width:1180px}
 h1{font:700 clamp(26px,5vw,38px)/1.35 var(--serif);color:var(--green);margin:.3em 0 .35em}
 h2{font:700 24px/1.4 var(--serif);color:var(--green);margin:1.6em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
