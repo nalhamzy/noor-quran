@@ -2,7 +2,7 @@
 
 Static Arabic site for the Noor Al-Quran app: every verse with four tafsirs, related verses, sahih hadith
 that quote it, its topics and words; topic pages; a knowledge map; Quran words; search across Quran,
-tafsir and hadith; khatma tools. Hosted on GitHub Pages from `docs/` on main (https://nalhamzy.github.io/noor-quran/); `vercel.json` is ready if it moves to Vercel.
+tafsir and hadith; khatma tools. Hosted on GitHub Pages from `docs/` on main (https://noor.idealailabs.com/); `vercel.json` is ready if it moves to Vercel.
 
     python -X utf8 tools/build.py            # rebuild docs/ from the app's knowledge base
     NOOR_BASE=https://<host>/ python -X utf8 tools/build.py   # other address

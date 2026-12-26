@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nalhamzy.github.io/noor-quran/sitemap.xml
+Sitemap: https://noor.idealailabs.com/sitemap.xml

@@ -26,7 +26,7 @@ ICON = APP / 'assets' / 'images' / 'app_icon.png'
 sys.path.insert(0, str(APP / 'tool' / 'kg'))
 from kgtext import fold  # noqa: E402  the app's own folding, so the web search matches the app
 
-BASE = os.environ.get('NOOR_BASE', 'https://nalhamzy.github.io/noor-quran/')
+BASE = os.environ.get('NOOR_BASE', 'https://noor.idealailabs.com/')
 GA_SNIPPET = Path(r'C:\Users\PC\Documents\GitHub\IdealIntelligenceMobileApps\ops\growth\web-analytics\ga-snippet.html')
 GA_TAG = GA_SNIPPET.read_text(encoding='utf-8').replace('\r\n', '\n').rstrip('\n')  # Google Analytics, once per page, right after the charset
 GSC_TAG = os.environ.get('NOOR_GSC', 'Y-gsYqESch3gqy-c6D6JP-3armjiHIMPgX2_01axOE8')  # Search Console ownership tag; keep it
@@ -984,6 +984,7 @@ def build():
     sm.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                   + ''.join(f'<url><loc>{E(u)}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
+    (OUT / 'CNAME').write_text('noor.idealailabs.com\n', encoding='utf-8')  # GitHub Pages custom address: without it the site goes down
     return urls, kb
 
 
