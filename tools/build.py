@@ -563,6 +563,20 @@ def verse_title_words(v, n=7):
     return ' '.join(w[:n]) + ('…' if len(w) > n else '')
 
 
+def verse_title(v, limit=60):
+    """Search title of a verse page, at most `limit` characters: the site name goes first, then words of the opening."""
+    for n, brand in ((7, ' | نور القرآن'), (7, ''), (6, ''), (5, ''), (4, ''), (3, ''), (2, ''), (1, '')):
+        title = f'﴿{verse_title_words(v, n)}﴾ {v["sname"]} {v["a"]} - التفسير{brand}'
+        if len(title) <= limit:
+            break
+    return title
+
+
+def clip(text, limit):
+    """Meta description: cut at a word, with an ellipsis, when the text is longer than `limit`."""
+    return text if len(text) <= limit else text[:limit].rsplit(' ', 1)[0].rstrip(' ،؛:-') + '…'
+
+
 def build_quran(site):
     kb = site.kb
     urls = []
@@ -662,12 +676,11 @@ def build_verse(site, v, prev_v, next_v):
     pv = f'<a href="../{prev_v["a"]}/">→ الآية {prev_v["a"]}</a>' if prev_v else (f'<a href="../../{s - 1}/">→ سورة {E(kb.surahs[s - 1]["name"])}</a>' if s > 1 else '<span></span>')
     nx = f'<a href="../{next_v["a"]}/">الآية {next_v["a"]} ←</a>' if next_v else (f'<a href="../../{s + 1}/">سورة {E(kb.surahs[s + 1]["name"])} ←</a>' if s < 114 else '<span></span>')
     body.append(f'<p class="pager">{pv}{nx}</p>')
-    tw = verse_title_words(v)
-    title = f'﴿{tw}﴾ {v["sname"]} {a} - التفسير | نور القرآن'
-    desc = (m[1][:150] + '…') if m and len(m[1]) > 150 else (m[1] if m else lab)
+    title = verse_title(v)
+    desc = clip(f'تفسير {lab}: {m[1] if m else lab}', 155)
     ld = [cld, {'@context': 'https://schema.org', '@type': 'WebPage', 'name': lab, 'inLanguage': 'ar', 'url': BASE + site.vpath(v),
                 'isPartOf': {'@type': 'WebSite', 'name': 'نور القرآن', 'url': BASE}}]
-    return page(site.vpath(v), title, f'تفسير {lab}: {desc}', '\n'.join(body), 'verse', ld)
+    return page(site.vpath(v), title, desc, '\n'.join(body), 'verse', ld)
 
 
 # ---------------------------------------------------------------- words
@@ -946,8 +959,8 @@ def build_home(site, n_topics, n_words):
 <h2>موضوعات يبحث عنها الناس</h2><ul class="chips">{chips}</ul>
 <h2>سور يكثر قراءتها</h2><ul class="surahs">{sur}</ul>
 <p class="more"><a href="quran/">كل السور ←</a> · <a href="ayat-quraniya/">آيات قرآنية حسب الموضوع ←</a></p>'''
-    return page('', 'نور القرآن: القرآن الكريم مع التفسير والأحاديث الصحيحة وموضوعاتها مترابطة',
-                'القرآن الكريم مكتوبًا مع التفسير الميسر وابن كثير والجلالين، وأحاديث البخاري ومسلم، وموضوعات القرآن والسنة في خريطة معرفة مترابطة، وباحث قرآني. بلا إعلانات.',
+    return page('', 'نور القرآن: القرآن الكريم مع التفسير والأحاديث الصحيحة',
+                'القرآن الكريم مكتوبًا مع التفسير الميسر وابن كثير والجلالين، وأحاديث البخاري ومسلم، وموضوعات القرآن والسنة في خريطة مترابطة، وباحث قرآني. بلا إعلانات.',
                 body, 'home', {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'نور القرآن', 'url': BASE, 'inLanguage': 'ar',
                                'potentialAction': {'@type': 'SearchAction', 'target': BASE + 'search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}})
 
